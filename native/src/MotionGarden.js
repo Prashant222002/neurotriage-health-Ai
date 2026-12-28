@@ -1,0 +1,10 @@
+import React,{useEffect,useState} from 'react';
+import {Text,View,AppState} from 'react-native';
+import {Gyroscope} from 'expo-sensors';
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+export default function MotionGarden({c,header,button,tap}){
+ const [ready,setReady]=useState(null),[active,setActive]=useState(false),[pos,setPos]=useState({x:0,y:0});
+ useEffect(()=>{let mounted=true;Gyroscope.isAvailableAsync().then(v=>mounted&&setReady(v)).catch(()=>mounted&&setReady(false));return()=>{mounted=false}},[]);
+ useEffect(()=>{if(!active||!ready)return;Gyroscope.setUpdateInterval(50);const sub=Gyroscope.addListener(({x,y})=>{if(Number.isFinite(x)&&Number.isFinite(y))setPos(p=>({x:clamp(p.x+y*6,-62,62),y:clamp(p.y+x*6,-62,62)}))});const app=AppState.addEventListener('change',state=>{if(state!=='active')setActive(false)});return()=>{sub.remove();app.remove()}},[ready,active]);
+ return <>{header('Motion garden','tools')}<Text style={{fontSize:24,fontWeight:'800',color:c.text}}>A tiny moment of focus.</Text><Text style={{fontSize:14,lineHeight:22,color:c.sub,marginVertical:10}}>Gently rotate your phone to move the light. This optional activity uses the gyroscope only while you are on this screen. No motion readings are saved or transmitted. It is not a medical test.</Text><View style={{height:240,justifyContent:'center',alignItems:'center',backgroundColor:c.surface,borderRadius:24,borderColor:c.border,borderWidth:1,marginBottom:14}}><View style={{height:156,width:156,borderRadius:78,borderColor:c.border,borderWidth:1,position:'absolute'}}/><View style={{height:64,width:64,borderRadius:32,borderColor:c.border,borderWidth:1,position:'absolute'}}/><View style={{height:24,width:24,borderRadius:12,backgroundColor:c.accent,transform:[{translateX:pos.x},{translateY:pos.y}]}}/></View>{ready===true?button(active?'Stop sensor':'Enable motion',()=>{tap();setPos({x:0,y:0});setActive(v=>!v)}):<Text style={{color:c.sub}}>{ready===null?'Checking motion sensor…':'No gyroscope detected. You can still use the button below.'}</Text>}{button('Center the light',()=>{setPos({x:0,y:0});tap()},true)}</>;
+}

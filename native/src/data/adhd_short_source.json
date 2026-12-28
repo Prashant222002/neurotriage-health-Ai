@@ -1,0 +1,373 @@
+{
+  "id": "short_adhd",
+  "name": [
+    "ADHD Short Test",
+    "ADHD Short Test"
+  ],
+  "sub": [
+    "18 DSM symptom checklist",
+    "18-item ADHD symptom checklist"
+  ],
+  "intro": [
+    "Yeh screening hai, diagnosis nahi.",
+    "This is a screening checklist, not a diagnosis."
+  ],
+  "items": [
+    [
+      "Details miss / careless mistakes",
+      "Overlooks details / careless mistakes"
+    ],
+    [
+      "Lambe kaam/meeting/reading me focus na tikna",
+      "Trouble sustaining focus on long tasks, meetings or reading"
+    ],
+    [
+      "Baat karne par bhi sunta nahi lagta",
+      "Seems not to listen when spoken to"
+    ],
+    [
+      "Instructions follow nahi, kaam adhura chhodna",
+      "Does not follow through; leaves tasks unfinished"
+    ],
+    [
+      "Organize/time management me dikkat",
+      "Poor organisation and time management"
+    ],
+    [
+      "Mental-effort wale kaam taalna",
+      "Avoids tasks needing sustained mental effort"
+    ],
+    [
+      "Zaroori cheezein khona",
+      "Loses necessary things"
+    ],
+    [
+      "Aawaz/khayalon se jaldi distract",
+      "Easily distracted by noise or own thoughts"
+    ],
+    [
+      "Rozmarra ke kaam bhoolna",
+      "Forgetful in daily activities"
+    ],
+    [
+      "Hath-pair hilana / fidgeting",
+      "Fidgets with hands or feet"
+    ],
+    [
+      "Baithna expected ho wahan seat chhodna",
+      "Leaves seat when expected to stay seated"
+    ],
+    [
+      "Andar se bechaini (restlessness)",
+      "Inner restlessness"
+    ],
+    [
+      "Shanti se relax/hobby me dikkat",
+      "Cannot relax or enjoy quiet activities"
+    ],
+    [
+      "Hamesha 'on the go' / motor jaisa",
+      "Always on the go, as if driven by a motor"
+    ],
+    [
+      "Bohot zyada bolna",
+      "Talks excessively"
+    ],
+    [
+      "Sawal pura hone se pehle jawab dena",
+      "Blurts out answers"
+    ],
+    [
+      "Apni baari ka intezaar mushkil",
+      "Difficulty waiting for turn"
+    ],
+    [
+      "Doosron ko beech me tokna/intrude",
+      "Interrupts or intrudes on others"
+    ]
+  ],
+  "opts": [
+    [
+      "Nahi",
+      "No"
+    ],
+    [
+      "Haan",
+      "Yes"
+    ]
+  ],
+  "symptoms": [
+    {
+      "d": "A",
+      "t": [
+        "Details miss / careless mistakes",
+        "Overlooks details / careless mistakes"
+      ],
+      "a": [
+        "Silly mistakes, emails/documents theek se na padhna, choti details miss",
+        "Silly mistakes, not reading emails or documents properly, missing small details"
+      ],
+      "c": [
+        "Homework/exam me careless galtiyan, bina check kiye jama karna",
+        "Careless errors in homework or exams, handing in work unchecked"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Lambe kaam/meeting/reading me focus na tikna",
+        "Trouble sustaining focus on long tasks, meetings or reading"
+      ],
+      "a": [
+        "Lambi meeting, lecture, kitab ya movie me dhyan bhatakna",
+        "Focus drifts in long meetings, lectures, books or movies"
+      ],
+      "c": [
+        "School/khel me jaldi distract, doosron se zyada focus problem",
+        "Easily distracted in school or play; more focus problems than peers"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Baat karne par bhi sunta nahi lagta",
+        "Seems not to listen when spoken to"
+      ],
+      "a": [
+        "Logon ko lagta hai 'tumhara dhyan kahan hai?'; daydream",
+        "People ask 'where is your mind?'; daydreaming in conversations"
+      ],
+      "c": [
+        "Baar-baar awaaz lagani padti thi; apni hi duniya me",
+        "Had to be called repeatedly; lost in own world"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Instructions follow nahi, kaam adhura chhodna",
+        "Does not follow through; leaves tasks unfinished"
+      ],
+      "a": [
+        "Kai kaam shuru, koi pura nahi; multi-step instructions me dikkat",
+        "Starts many tasks, finishes few; trouble with multi-step instructions"
+      ],
+      "c": [
+        "Projects adhure; parents ke kaam follow na karna",
+        "Unfinished projects; not following parents' instructions"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Organize/time management me dikkat",
+        "Poor organisation and time management"
+      ],
+      "a": [
+        "Hamesha late, messy workspace, deadlines miss",
+        "Always late, messy workspace, missed deadlines"
+      ],
+      "c": [
+        "School bag/desk bikhra; homework me bohot zyada time",
+        "Messy school bag or desk; homework took far too long"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Mental-effort wale kaam taalna",
+        "Avoids tasks needing sustained mental effort"
+      ],
+      "a": [
+        "Forms, taxes, reports ko taalna/delay karna",
+        "Delays forms, taxes, reports"
+      ],
+      "c": [
+        "Homework se bachna, padhai se bhagna",
+        "Avoided homework and reading"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Zaroori cheezein khona",
+        "Loses necessary things"
+      ],
+      "a": [
+        "Chabi, wallet, phone, documents aksar kho jana",
+        "Often loses keys, wallet, phone, documents"
+      ],
+      "c": [
+        "Pencil box, jacket, books kho dena",
+        "Lost pencil box, jacket, books"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Aawaz/khayalon se jaldi distract",
+        "Easily distracted by noise or own thoughts"
+      ],
+      "a": [
+        "AC, traffic, baaton ya apne khayalon se focus toot jana",
+        "AC, traffic, conversations or own thoughts break focus"
+      ],
+      "c": [
+        "Class me bahar dekhna, doosron ki aawaz se distract",
+        "Looked out of the window, distracted by classmates' noise"
+      ]
+    },
+    {
+      "d": "A",
+      "t": [
+        "Rozmarra ke kaam bhoolna",
+        "Forgetful in daily activities"
+      ],
+      "a": [
+        "Appointments, bills, callbacks bhool jana",
+        "Forgets appointments, bills, callbacks"
+      ],
+      "c": [
+        "Homework ghar bhool jana; bataye kaam bhoolna",
+        "Forgot homework at home; forgot assigned chores"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Hath-pair hilana / fidgeting",
+        "Fidgets with hands or feet"
+      ],
+      "a": [
+        "Pen click, leg bouncing, nakhun chabana",
+        "Pen clicking, leg bouncing, nail biting"
+      ],
+      "c": [
+        "Kursi par hilna, cheezon se khelte rehna",
+        "Squirmed in chair, played with objects constantly"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Baithna expected ho wahan seat chhodna",
+        "Leaves seat when expected to stay seated"
+      ],
+      "a": [
+        "Meeting/flight me lamba baithna mushkil, bewajah uthna",
+        "Hard to sit through meetings or flights; gets up for no reason"
+      ],
+      "c": [
+        "Class chalte uth jana, khana khate table par na baithna",
+        "Left seat in class; could not stay at the dining table"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Andar se bechaini (restlessness)",
+        "Inner restlessness"
+      ],
+      "a": [
+        "Lagatar internal restlessness; hamesha kuch karna hai",
+        "Constant inner restlessness; always feels the need to do something"
+      ],
+      "c": [
+        "Zyada bhagna/daudna, chadhna jahan allowed nahi",
+        "Ran or climbed excessively where not allowed"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Shanti se relax/hobby me dikkat",
+        "Cannot relax or enjoy quiet activities"
+      ],
+      "a": [
+        "Weekend par khali baithna uncomfortable",
+        "Uncomfortable sitting idle on weekends"
+      ],
+      "c": [
+        "Shanti se khel na pana, loud games",
+        "Could not play quietly; loud games"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Hamesha 'on the go' / motor jaisa",
+        "Always on the go, as if driven by a motor"
+      ],
+      "a": [
+        "Log kehte hain aap rukte nahi",
+        "Others say you never stop"
+      ],
+      "c": [
+        "'Is bacche me battery lagi hai'",
+        "'This child has a battery inside'"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Bohot zyada bolna",
+        "Talks excessively"
+      ],
+      "a": [
+        "Conversations dominate; ek baar shuru to rukna mushkil",
+        "Dominates conversations; hard to stop once started"
+      ],
+      "c": [
+        "Teacher remark: 'bohot baatein karta hai'",
+        "Teacher remark: 'talks too much'"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Sawal pura hone se pehle jawab dena",
+        "Blurts out answers"
+      ],
+      "a": [
+        "Doosron ke sentences pure kar dena",
+        "Finishes other people's sentences"
+      ],
+      "c": [
+        "Haath uthane se pehle jawab chilla dena",
+        "Shouted answers before hand was raised"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Apni baari ka intezaar mushkil",
+        "Difficulty waiting for turn"
+      ],
+      "a": [
+        "Traffic/line me bohot frustration",
+        "Very frustrated in traffic or queues"
+      ],
+      "c": [
+        "Khel me turn ka wait na kar pana",
+        "Could not wait for turn in games"
+      ]
+    },
+    {
+      "d": "H",
+      "t": [
+        "Doosron ko beech me tokna/intrude",
+        "Interrupts or intrudes on others"
+      ],
+      "a": [
+        "Conversations me kood padna, bina puche kaam le lena",
+        "Jumps into conversations, takes over tasks uninvited"
+      ],
+      "c": [
+        "Doosron ke games me ghus jana, bina puche cheezein use karna",
+        "Barged into others' games, used things without asking"
+      ]
+    }
+  ],
+  "max": 18,
+  "source": "008-blk32-0.77f6be39.js + 010-blk32-2.5f62f9e4.js"
+}

@@ -1,0 +1,45 @@
+name: Native Android preview
+on:
+  push:
+    branches: [native-react-preview]
+  workflow_dispatch:
+jobs:
+  android-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: native/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'build-tools;36.1.0'
+      - run: npm ci --no-audit --no-fund
+      - name: Source-parity and native interaction tests
+        run: |
+          for test in tests/*.test.cjs; do node "$test" || exit 1; done
+          npm run test:ui
+      - name: Compile native JavaScript bundle
+        run: npx expo export --platform android --output-dir dist-native
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          EXPO_NO_TELEMETRY: '1'
+      - name: Build side-by-side internal preview
+        working-directory: native/android
+        run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neurotriage-internal-preview
+          path: native/android/app/build/outputs/apk/release/*.apk
+          retention-days: 7

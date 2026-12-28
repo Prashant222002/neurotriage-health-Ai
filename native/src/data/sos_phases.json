@@ -1,0 +1,145 @@
+[
+  {
+    "s": 0,
+    "p": [
+      "Saath me sunte rahein",
+      "Just listen. I’m with you",
+      12.3,
+      1,
+      0
+    ],
+    "c": 0
+  },
+  {
+    "s": 12.3,
+    "p": [
+      "Saans andar",
+      "Breathe in",
+      3.1,
+      1.9,
+      1
+    ],
+    "c": 4
+  },
+  {
+    "s": 15.4,
+    "p": [
+      "Saans bahar",
+      "Breathe out",
+      6.9,
+      1,
+      2
+    ],
+    "c": 6
+  },
+  {
+    "s": 22.3,
+    "p": [
+      "Saans andar",
+      "Breathe in",
+      3.7,
+      1.9,
+      1
+    ],
+    "c": 4
+  },
+  {
+    "s": 26,
+    "p": [
+      "Saans bahar",
+      "Breathe out",
+      5.53,
+      1,
+      2
+    ],
+    "c": 5
+  },
+  {
+    "s": 31.53,
+    "p": [
+      "Saans andar",
+      "Breathe in",
+      3.22,
+      1.9,
+      1
+    ],
+    "c": 4
+  },
+  {
+    "s": 34.75,
+    "p": [
+      "Saans bahar",
+      "Breathe out",
+      6.85,
+      1,
+      2
+    ],
+    "c": 6
+  },
+  {
+    "s": 41.6,
+    "p": [
+      "Saans andar",
+      "Breathe in",
+      3.65,
+      1.9,
+      1
+    ],
+    "c": 4
+  },
+  {
+    "s": 45.25,
+    "p": [
+      "Saans bahar",
+      "Breathe out",
+      6.63,
+      1,
+      2
+    ],
+    "c": 6
+  },
+  {
+    "s": 51.88,
+    "p": [
+      "Saans andar",
+      "Breathe in",
+      3.57,
+      1.9,
+      1
+    ],
+    "c": 4
+  },
+  {
+    "s": 55.45,
+    "p": [
+      "Saans bahar",
+      "Breathe out",
+      6.67,
+      1,
+      2
+    ],
+    "c": 6
+  },
+  {
+    "s": 62.12,
+    "p": [
+      "Saans andar",
+      "Breathe in",
+      3.7,
+      1.9,
+      1
+    ],
+    "c": 4
+  },
+  {
+    "s": 65.82,
+    "p": [
+      "Ab saans apni raftaar se",
+      "Now breathe naturally",
+      4.2,
+      1,
+      0
+    ],
+    "c": 0
+  }
+]

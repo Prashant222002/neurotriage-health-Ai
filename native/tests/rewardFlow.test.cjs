@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');const {offerEligibility,createRewardFlow,GAP_MS}=require('../src/monetization/rewardFlow.cjs');
+(async()=>{let now=Date.UTC(2026,11,28,12),history=[],shown=0,grants=0;
+const c={route:'memory_bonus',explicitConsent:true,adult:true,liveEnabled:true,naturalBreak:true,activeMs:180000,userPressedWatch:true,now};
+assert(offerEligibility(c,[]));
+for(const x of [{route:'result'},{route:'support'},{childContext:true},{crisis:true},{naturalBreak:false},{activeMs:100},{adFreeUntil:now+1},{explicitConsent:false}])assert.equal(offerEligibility({...c,...x},[]),false);
+assert.equal(offerEligibility(c,[now-GAP_MS+1]),false);
+assert.equal(offerEligibility(c,[now-3*GAP_MS,now-2*GAP_MS,now-GAP_MS]),false);
+const store={getHistory:async()=>history,setHistory:async x=>{history=x}};
+const provider={consentAllowsAds:async()=>true,showRewarded:async o=>{assert.deepEqual(o,{requestNonPersonalizedAdsOnly:true});shown++;return {earned:shown===2}}};
+const f=createRewardFlow({provider,store,clock:()=>now,onReward:()=>grants++});
+assert.equal((await f.watch({...c,userPressedWatch:false})).status,'skipped');assert.equal(shown,0);
+assert.equal((await f.watch(c)).status,'skipped');assert.equal(grants,0);assert.equal((await f.watch(c)).status,'unavailable');now+=GAP_MS;
+assert.equal((await f.watch(c)).status,'rewarded');assert.equal(grants,1);assert.equal(shown,2);
+console.log('Reward flow: strictly opt-in, no clinical gates, cooldown, daily cap, no reward on dismissal, earned-only passed');
+})().catch(e=>{console.error(e);process.exit(1)});

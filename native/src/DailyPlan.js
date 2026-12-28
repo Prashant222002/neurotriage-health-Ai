@@ -1,0 +1,17 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {Alert,Pressable,Text,TextInput,View} from 'react-native';
+import * as SecureStore from 'expo-secure-store';
+import {keyFor} from './privacy/localScope.cjs';
+const TODAY=()=>new Date().toLocaleDateString('en-CA');
+function safeDay(s){try{const raw=JSON.parse(s);if(!raw||raw.day!==TODAY()||!Array.isArray(raw.tasks))return [];return raw.tasks.filter(t=>typeof t.id==='string'&&typeof t.text==='string'&&t.text.length<=100).slice(0,12)}catch{return []}}
+export default function DailyPlan({c,header,button,tap,accountUid}){
+ const KEY=keyFor('plan',accountUid);
+ const [tasks,setTasks]=useState([]),[draft,setDraft]=useState(''),[ready,setReady]=useState(false),[status,setStatus]=useState('');
+ const queue=useRef(Promise.resolve());
+ useEffect(()=>{let live=true;SecureStore.getItemAsync(KEY).then(s=>{if(live)setTasks(safeDay(s))}).catch(()=>{}).finally(()=>live&&setReady(true));return()=>{live=false}},[]);
+ function commit(next){setTasks(next);setStatus('Saving…');queue.current=queue.current.catch(()=>{}).then(()=>SecureStore.setItemAsync(KEY,JSON.stringify({day:TODAY(),tasks:next}))).then(()=>setStatus('Saved privately on this device.')).catch(()=>setStatus('Could not save. Try again.'));tap()}
+ function add(){const text=draft.trim();if(!ready||!text||tasks.length>=12)return;commit([...tasks,{id:String(Date.now())+'-'+tasks.length,text:text.slice(0,100),done:false}]);setDraft('')}
+ const done=tasks.filter(t=>t.done).length;
+ return <>{header('Daily plan','tools')}<Text style={{color:c.text,fontSize:26,fontWeight:'800'}}>One small step.</Text><Text style={{color:c.sub,lineHeight:22,marginVertical:10}}>Pick a few manageable tasks for today. Nothing is graded. Your checklist stays on this device.</Text><View style={{backgroundColor:c.surface,borderColor:c.border,borderWidth:1,borderRadius:18,padding:14,marginVertical:9}}><Text style={{color:c.accent,fontSize:24,fontWeight:'800'}}>{done} / {tasks.length}</Text><Text style={{color:c.sub}}>Tasks completed today</Text><View style={{height:8,borderRadius:12,backgroundColor:c.surface2,marginTop:12}}><View style={{height:8,borderRadius:12,backgroundColor:c.accent,width:tasks.length?((done/tasks.length)*100)+'%':'0%'}}/></View></View>
+ <TextInput placeholder='Add one small task' placeholderTextColor={c.sub} value={draft} maxLength={100} onChangeText={setDraft} onSubmitEditing={add} style={{backgroundColor:c.surface2,color:c.text,borderColor:c.border,borderWidth:1,borderRadius:12,padding:13,marginVertical:10}}/>{button('Add task',add)}{tasks.map(t=><View key={t.id} style={{flexDirection:'row',alignItems:'center',backgroundColor:c.surface,borderColor:c.border,borderWidth:1,borderRadius:12,marginTop:9,padding:12,gap:8}}><Pressable accessibilityRole='checkbox' accessibilityState={{checked:t.done}} onPress={()=>ready&&commit(tasks.map(x=>x.id===t.id?{...x,done:!x.done}:x))} style={{flex:1}}><Text style={{color:c.text,fontSize:16,textDecorationLine:t.done?'line-through':'none'}}>{t.done?'✓':'○'}  {t.text}</Text></Pressable><Pressable accessibilityLabel={'Remove '+t.text} onPress={()=>ready&&commit(tasks.filter(x=>x.id!==t.id))}><Text style={{color:c.sub,fontSize:20}}>×</Text></Pressable></View>)}<Text style={{color:c.sub,marginTop:14}}>{status}</Text>{tasks.length>0&&button('Clear today',()=>Alert.alert('Clear today’s list?','This removes your local tasks.',[{text:'Cancel',style:'cancel'},{text:'Clear',style:'destructive',onPress:()=>commit([])}]),true)}</>;
+}

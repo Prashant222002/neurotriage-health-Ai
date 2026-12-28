@@ -1,0 +1,6 @@
+const a=require('node:assert/strict'),{chooseBilling}=require('../src/billing/distribution.cjs'),{createRazorpayPassClient}=require('../src/billing/razorpayPassClient.cjs');
+(async()=>{for(const [channel,expected] of Object.entries({play:'google_play',direct:'razorpay',web:'razorpay',galaxy:'samsung_iap',ios:'apple_iap',unknown:'disabled'}))a.equal(chooseBilling({channel,configured:true}),expected);a.equal(chooseBilling({channel:'direct'}),'disabled');
+let n=0;const api={create:async({sku})=>({sku,keyId:'rzp_test_abc',amount:1100,currency:'INR',orderId:'order_A'}),verify:async()=>({verified:true,adFreeUntil:100})};const checkout={open:async()=>{n++;return {razorpay_order_id:'order_A',razorpay_payment_id:'pay_A',razorpay_signature:'test'}}};
+for(const channel of ['play','galaxy','ios','unknown'])await a.rejects(()=>createRazorpayPassClient({channel,configured:true,api,checkout}).buy('nt_adfree_24h'));
+a.equal(n,0);a.equal((await createRazorpayPassClient({channel:'direct',configured:true,api,checkout}).buy('nt_adfree_24h')).verified,true);a.equal(n,1);console.log('Distribution routing: Razorpay never invoked in Store channels; direct checkout requires verified receipt');
+})().catch(e=>{console.error(e);process.exit(1)});

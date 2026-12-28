@@ -1,0 +1,235 @@
+{
+  "defs": {
+    "phq9": {
+      "id": "phq9",
+      "name": [
+        "PHQ-9",
+        "PHQ-9"
+      ],
+      "sub": [
+        "Depression screening, 9 sawal",
+        "Depression screening, 9 questions"
+      ],
+      "max": 27,
+      "opts": [
+        [
+          "Bilkul nahi (0 din)",
+          "Never (0 days)"
+        ],
+        [
+          "Kabhi-kabhi (hafte me 1-2 din)",
+          "Sometimes (1-2 days a week)"
+        ],
+        [
+          "Aksar (hafte me 3-4 din)",
+          "Often (3-4 days a week)"
+        ],
+        [
+          "Lagbhag roz (hafte me 5-7 din)",
+          "Almost daily (5-7 days a week)"
+        ]
+      ],
+      "fx": 1,
+      "intro": [
+        "Pichhle 2 hafton me, ye cheezein aapko kitni baar pareshan karti rahi?",
+        "Over the last 2 weeks, how often have you been bothered by the following problems?"
+      ],
+      "items": [
+        [
+          "Kaam karne me dilchaspi ya maza kam lagna",
+          "Little interest or pleasure in doing things"
+        ],
+        [
+          "Udaas, nirash ya bekaar mehsoos karna",
+          "Feeling down, depressed, or hopeless"
+        ],
+        [
+          "Neend aane ya bani rehne me dikkat, ya bahut zyada sona",
+          "Trouble falling or staying asleep, or sleeping too much"
+        ],
+        [
+          "Thakaan ya energy kam lagna",
+          "Feeling tired or having little energy"
+        ],
+        [
+          "Bhookh kam lagna ya zyada khana",
+          "Poor appetite or overeating"
+        ],
+        [
+          "Apne baare me bura lagna, ya lagna ki aap fail hue ya apno ko niraash kiya",
+          "Feeling bad about yourself, or that you are a failure or have let yourself or your family down"
+        ],
+        [
+          "Padhne ya TV dekhne jaise kaamon me dhyan lagane me dikkat",
+          "Trouble concentrating on things, such as reading or watching television"
+        ],
+        [
+          "Itna dheere bolna ya chalna ki doosron ne notice kiya, ya ulta, itna bechain ki idhar-udhar ghoomte rehna",
+          "Moving or speaking so slowly that others noticed, or the opposite, being so fidgety or restless that you move around much more than usual"
+        ],
+        [
+          "Aisa lagna ki mar jaana behtar hota, ya khud ko nuksan pahunchane ke vichaar",
+          "Thoughts that you would be better off dead, or of hurting yourself in some way"
+        ]
+      ],
+      "bands": [
+        [
+          0,
+          4,
+          "Minimal",
+          "#16a34a",
+          0
+        ],
+        [
+          5,
+          9,
+          "Mild",
+          "#65a30d",
+          1
+        ],
+        [
+          10,
+          14,
+          "Moderate",
+          "#d97706",
+          2
+        ],
+        [
+          15,
+          19,
+          "Moderately severe",
+          "#ea580c",
+          3
+        ],
+        [
+          20,
+          27,
+          "Severe",
+          "#dc2626",
+          3
+        ]
+      ],
+      "source": "025-blk33-10.9a082560.js"
+    },
+    "gad7": {
+      "id": "gad7",
+      "name": [
+        "GAD-7",
+        "GAD-7"
+      ],
+      "sub": [
+        "Anxiety screening, 7 sawal",
+        "Anxiety screening, 7 questions"
+      ],
+      "max": 21,
+      "opts": [
+        [
+          "Bilkul nahi (0 din)",
+          "Never (0 days)"
+        ],
+        [
+          "Kabhi-kabhi (hafte me 1-2 din)",
+          "Sometimes (1-2 days a week)"
+        ],
+        [
+          "Aksar (hafte me 3-4 din)",
+          "Often (3-4 days a week)"
+        ],
+        [
+          "Lagbhag roz (hafte me 5-7 din)",
+          "Almost daily (5-7 days a week)"
+        ]
+      ],
+      "fx": 1,
+      "intro": [
+        "Pichhle 2 hafton me, ye cheezein aapko kitni baar pareshan karti rahi?",
+        "Over the last 2 weeks, how often have you been bothered by the following problems?"
+      ],
+      "items": [
+        [
+          "Ghabrahat, anxiety ya bechaini mehsoos karna",
+          "Feeling nervous, anxious or on edge"
+        ],
+        [
+          "Chinta ko rok ya control na paana",
+          "Not being able to stop or control worrying"
+        ],
+        [
+          "Alag-alag cheezon ke baare me zyada chinta karna",
+          "Worrying too much about different things"
+        ],
+        [
+          "Relax karne me dikkat",
+          "Trouble relaxing"
+        ],
+        [
+          "Itni bechaini ki ek jagah baithna mushkil",
+          "Being so restless that it is hard to sit still"
+        ],
+        [
+          "Aasani se chidchida ya jhunjhla jaana",
+          "Becoming easily annoyed or irritable"
+        ],
+        [
+          "Aisa dar lagna jaise kuch bura hone wala hai",
+          "Feeling afraid, as if something awful might happen"
+        ]
+      ],
+      "bands": [
+        [
+          0,
+          4,
+          "Minimal",
+          "#16a34a",
+          0
+        ],
+        [
+          5,
+          9,
+          "Mild",
+          "#65a30d",
+          1
+        ],
+        [
+          10,
+          14,
+          "Moderate",
+          "#d97706",
+          2
+        ],
+        [
+          15,
+          21,
+          "Severe",
+          "#dc2626",
+          3
+        ]
+      ],
+      "source": "025-blk33-10.9a082560.js"
+    }
+  },
+  "impairment": {
+    "question": [
+      "Agar aapne upar kuch tick kiya, to ye cheezein kaam, ghar ya logon ke saath rehna kitna mushkil banati hain?",
+      "If you checked any problems, how difficult have these made it to do your work, take care of things at home, or get along with other people?"
+    ],
+    "options": [
+      [
+        "Bilkul nahi",
+        "Not difficult at all"
+      ],
+      [
+        "Thodi mushkil",
+        "Somewhat difficult"
+      ],
+      [
+        "Kaafi mushkil",
+        "Very difficult"
+      ],
+      [
+        "Bahut zyada mushkil",
+        "Extremely difficult"
+      ]
+    ]
+  }
+}

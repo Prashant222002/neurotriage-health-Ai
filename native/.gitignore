@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+.expo-home/
+android/
+ios/
+dist-native/
+private-preview-signing/
+*.keystore
+*.jks
+.env
+.env.*

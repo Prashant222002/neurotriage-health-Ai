@@ -1,0 +1,45 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {Alert,Animated,Easing,Pressable,StyleSheet,Text,TextInput,View} from 'react-native';
+import * as SecureStore from 'expo-secure-store';
+import sourceTools from './data/daily_tools_catalog.json';
+import phases from './data/sos_phases.json';
+import {keyFor} from './privacy/localScope.cjs';
+const common={journal:'neurotriage_preview_brain_dump',mood:'neurotriage_preview_mood'};
+const labels=(x,lang)=>Array.isArray(x)?x[lang==='hi'?0:1]:x;
+export const toolRoutes={games:'memory',start:'focus',dump:'journal',mood:'mood',calm:'calm',sos:'sos',study:'focus',rem:'settings',plan:'plan',splan:'plan',sleep:'sleep',refl:'reflection',cbt:'thought'};
+export function ToolsCatalog({c,lang,onNavigate,unavailable,card,header}){
+ const [opened,setOpened]=useState('adhd'),[query,setQuery]=useState('');
+ const norm=query.toLowerCase().trim();
+ const matches=(t,cat)=>!norm||(t[3]+' '+labels(t[4],lang)+' '+cat.t).toLowerCase().includes(norm);
+ return <>{header('Daily tools')}<Text style={{color:c.sub,fontSize:14,marginBottom:11}}>Choose a category, or search for one specific tool.</Text><TextInput value={query} onChangeText={setQuery} placeholder="Find a daily tool" placeholderTextColor={c.sub} style={{minHeight:49,color:c.text,backgroundColor:c.surface2,borderColor:c.border,borderWidth:1,borderRadius:13,padding:12,marginBottom:12}}/>{sourceTools.filter(cat=>cat.tiles.some(t=>matches(t,cat))).map(cat=><View key={cat.id} style={{marginBottom:10}}><Pressable accessibilityRole="button" accessibilityState={{expanded:!!norm||opened===cat.id}} onPress={()=>setOpened(v=>v===cat.id?null:cat.id)} style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',borderWidth:1,borderColor:c.border,backgroundColor:c.surface,borderRadius:17,minHeight:64,padding:14}}><View style={{flex:1}}><Text style={{color:c.text,fontWeight:'800',fontSize:16}}>{cat.t}</Text><Text style={{color:c.sub,fontSize:13,marginTop:4}}>{labels(cat.d,lang)}</Text></View><Text style={{color:c.accent,fontSize:21,marginLeft:8}}>{norm||opened===cat.id?'−':'+'}</Text></Pressable>{(norm||opened===cat.id)&&cat.tiles.filter(t=>matches(t,cat)).map(t=><View key={t[0]} style={{marginLeft:8}}>{card(toolRoutes[t[0]]?'NATIVE PREVIEW':'MIGRATION PENDING',t[1]+' '+t[3],labels(t[4],lang),toolRoutes[t[0]]?()=>onNavigate(toolRoutes[t[0]]):unavailable,t[2])}</View>)}</View>)}</>;
+}
+export function BrainDump({c,header,button,tap,accountUid}){
+ const storageKey=keyFor('journal',accountUid);
+ const [text,setText]=useState(''),[loaded,setLoaded]=useState(false),[status,setStatus]=useState('');
+ useEffect(()=>{let live=true;SecureStore.getItemAsync(storageKey).then(t=>{if(live&&t)setText(t)}).catch(()=>{}).finally(()=>{if(live)setLoaded(true)});return()=>{live=false}},[]);
+ async function save(){if(!loaded)return;try{await SecureStore.setItemAsync(storageKey,text);setStatus('Saved privately on this device.');tap()}catch{setStatus('Could not save the note.');}}
+ async function clear(){try{await SecureStore.deleteItemAsync(storageKey);setText('');setStatus('Deleted from this device.')}catch{setStatus('Could not delete the note.');}}
+ return <>{header('Brain Dump','tools')}<Text style={[s.title,{color:c.text}]}>Let your mind unload.</Text><Text style={[s.text,{color:c.sub}]}>Write what is on your mind. This private note is not sent to any server or AI. No judgment.</Text><TextInput value={text} onChangeText={setText} editable={loaded} multiline maxLength={1000} placeholder="What's on your mind?" placeholderTextColor={c.sub} style={[s.note,{color:c.text,backgroundColor:c.surface,borderColor:c.border}]} textAlignVertical="top"/><Text style={{color:c.sub,fontSize:12,marginBottom:10}}>{text.length}/1000 · encrypted local storage</Text>{button('Save private note',save)}<View style={{marginTop:10}}>{button('Delete note',()=>Alert.alert('Delete this note?','This removes the saved note from this device.',[{text:'Cancel',style:'cancel'},{text:'Delete',style:'destructive',onPress:clear}]),true)}</View><Text style={{color:c.accent,marginTop:12}}>{status}</Text></>;
+}
+export function MoodCheck({c,header,button,tap,accountUid}){
+ const storageKey=keyFor('mood',accountUid);
+ const [v,setV]=useState({mood:null,focus:null,energy:null,sleep:null}),[status,setStatus]=useState('');
+ useEffect(()=>{let live=true;SecureStore.getItemAsync(storageKey).then(t=>{if(live&&t){const j=JSON.parse(t);if(j&&typeof j==='object')setV({...v,...j.values})}}).catch(()=>{});return()=>{live=false}},[]);
+ const fields=[['mood','Mood'],['focus','Focus'],['energy','Energy'],['sleep','Sleep quality']];
+ async function save(){try{await SecureStore.setItemAsync(storageKey,JSON.stringify({date:new Date().toISOString().slice(0,10),values:v}));tap();setStatus('Check-in saved privately. This is not a diagnosis.')}catch{setStatus('Could not save the check-in.');}}
+ async function clear(){await SecureStore.deleteItemAsync(storageKey);setV({mood:null,focus:null,energy:null,sleep:null});setStatus('Check-in deleted.');}
+ return <>{header('Mood check-in','tools')}<Text style={[s.title,{color:c.text}]}>How are you today?</Text><Text style={[s.text,{color:c.sub}]}>Four optional personal check-ins. A difficult day is not a failure or a diagnosis.</Text>{fields.map(([id,title])=><View key={id} style={[s.card,{backgroundColor:c.surface,borderColor:c.border}]}><Text style={[s.title,{color:c.text,fontSize:17}]}>{title}</Text><View style={s.options}>{[0,1,2,3,4].map(i=><Pressable key={i} onPress={()=>{tap();setV({...v,[id]:i})}} accessibilityRole="button" accessibilityLabel={title+' '+(i+1)} style={[s.chip,{backgroundColor:v[id]===i?c.accent:c.surface2,borderColor:c.border}]}><Text style={{color:v[id]===i?'#102334':c.text,fontSize:17,fontWeight:'700'}}>{i+1}</Text></Pressable>)}</View><View style={{flexDirection:'row',justifyContent:'space-between'}}><Text style={{color:c.sub,fontSize:12}}>Very low</Text><Text style={{color:c.sub,fontSize:12}}>Very good</Text></View></View>)}{button('Save check-in',save)}<View style={{marginTop:12}}>{button('Delete check-in',()=>clear().catch(()=>setStatus('Could not delete')),true)}</View><Text style={{color:c.accent,marginTop:10}}>{status}</Text></>;
+}
+export function CalmSession({c,header,button,speak,tap,lang,sos=false}){
+ const [running,setRunning]=useState(false),[started,setStarted]=useState(0),[elapsed,setElapsed]=useState(0),lastPhase=useRef(-1),scale=useRef(new Animated.Value(1)).current;
+ const total=sos?90:60;
+ const phase=sos?phases.reduce((a,p,i)=>elapsed>=p.s?i:a,0):Math.floor(elapsed%10)>=4?1:0;
+ const text=sos?labels(phases[phase].p,lang):phase===0?(lang==='hi'?'Saans andar, aaram se':'Breathe in gently'):(lang==='hi'?'Saans bahar, aaram se':'Breathe out gently');
+ const stretch=sos?(phases[phase].p[4]===1?1.28:1):phase===0?1.3:1;
+ useEffect(()=>{if(!running)return;const interval=setInterval(()=>{const e=Math.min(total,(Date.now()-started)/1000);setElapsed(e);if(e>=total)setRunning(false)},100);return()=>clearInterval(interval)},[running,started,total]);
+ useEffect(()=>{if(running&&phase!==lastPhase.current){lastPhase.current=phase;Animated.timing(scale,{toValue:stretch,duration:sos?Math.min(2800,Math.max(500,phases[phase].p[2]*1000)):(phase===0?3900:5800),easing:Easing.inOut(Easing.sin),useNativeDriver:true}).start();speak(text)}},[running,phase]);
+ useEffect(()=>()=>{scale.stopAnimation()},[scale]);
+ const start=()=>{lastPhase.current=-1;setElapsed(0);setStarted(Date.now());setRunning(true);tap();};const stop=()=>{setRunning(false);tap();};
+ return <>{header(sos?'90-second grounding':'Calm room','tools')}<Text style={[s.title,{color:c.text}]}>{sos?'Ground yourself gently':'A quiet breathing pause'}</Text><Text style={[s.text,{color:c.sub}]}>Breathe comfortably, not forcefully. Stop if you feel dizzy or uncomfortable. This is not emergency treatment.</Text><View style={[s.card,{backgroundColor:c.surface,borderColor:c.border,alignItems:'center',paddingVertical:28}]}><Animated.View style={{width:140,height:140,borderRadius:70,backgroundColor:c.accent,opacity:.85,transform:[{scale}]}}/><Text style={{color:c.text,fontWeight:'800',fontSize:22,marginTop:32,textAlign:'center'}}>{running?text:elapsed>=total?'Session complete':'Ready when you are'}</Text><Text style={{color:c.sub,fontSize:14,marginTop:10}}>{Math.ceil(Math.max(0,total-elapsed))} sec</Text><View style={{width:'100%',marginTop:20}}>{button(running?'Stop':'Start',running?stop:start)}</View></View><View style={[s.card,{borderColor:c.border,backgroundColor:c.surface}]}><Text style={{color:c.gold,fontWeight:'800'}}>If you feel unsafe or are in immediate danger, call 112. Tele-MANAS: 14416.</Text></View></>;
+}
+const s=StyleSheet.create({title:{fontSize:24,fontWeight:'800',marginBottom:8},text:{fontSize:15,lineHeight:22,marginBottom:14},note:{minHeight:220,padding:16,borderRadius:15,borderWidth:1,fontSize:16},card:{borderWidth:1,borderRadius:18,padding:16,marginBottom:12},options:{flexDirection:'row',gap:8,marginVertical:8},chip:{flex:1,minHeight:50,borderRadius:12,borderWidth:1,alignItems:'center',justifyContent:'center'}});

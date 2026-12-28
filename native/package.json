@@ -1,0 +1,56 @@
+{
+  "name": "neurotriage-native-preview",
+  "description": "The Blank project template includes the minimum dependencies to run and an empty root component.",
+  "license": "0BSD",
+  "version": "58.0.41",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/expo/expo.git",
+    "directory": "templates/expo-template-blank"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-google-signin/google-signin": "^17.0.0",
+    "expo": "~58.1.5",
+    "expo-audio": "~58.0.12",
+    "expo-blur": "~58.0.7",
+    "expo-crypto": "~58.0.9",
+    "expo-haptics": "~58.0.8",
+    "expo-iap": "^6.8.3",
+    "expo-linear-gradient": "~58.0.4",
+    "expo-notifications": "~58.1.12",
+    "expo-secure-store": "~58.0.4",
+    "expo-sensors": "~58.0.5",
+    "expo-speech": "~58.0.4",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "firebase": "12.3.0",
+    "react": "19.3.0",
+    "react-dom": "^19.3.0",
+    "react-native": "0.88.2",
+    "react-native-google-mobile-ads": "^17.6.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "^0.21.4"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "test:clinical": "node tests/scoring.test.cjs",
+    "test:ui": "jest --runInBand"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "14.1.1",
+    "jest": "^30.0.0",
+    "jest-expo": "~58.0.18",
+    "react-test-renderer": "19.3.0"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "**/tests/ui.test.js"
+    ]
+  }
+}

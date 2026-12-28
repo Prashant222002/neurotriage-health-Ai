@@ -1,0 +1,351 @@
+[
+  {
+    "id": "adhd",
+    "ic": "bolt",
+    "c": "#8b5cf6",
+    "t": "ADHD & Focus",
+    "d": [
+      "Shuru karna, tikna, yaad rakhna",
+      "Getting started, staying on task, remembering"
+    ],
+    "scr": [
+      "ADHD screening",
+      "long"
+    ],
+    "tiles": [
+      [
+        "start",
+        "⚡️",
+        "#14b8a6",
+        "Start & Focus",
+        [
+          "Atke ho? Chhote step se shuru karo, phir timer lagao",
+          "Stuck? Start tiny, then run a timer"
+        ],
+        [
+          "fs",
+          "tb",
+          "tm",
+          "gd"
+        ]
+      ],
+      [
+        "dump",
+        "🧠",
+        "#8b5cf6",
+        "Brain Dump",
+        [
+          "Dimag ki bhid kagaz par utaaro",
+          "Empty your racing thoughts"
+        ],
+        [
+          "bd"
+        ]
+      ],
+      [
+        "games",
+        "🎮",
+        "#3b82f6",
+        "Brain games",
+        [
+          "Working memory test aur training games",
+          "Working memory test and training games"
+        ],
+        [],
+        "scr:wmhub"
+      ],
+      [
+        "rem",
+        "⏰",
+        "#f59e0b",
+        "Reminders",
+        [
+          "Apne reminder aur nudges set karo",
+          "Set your own reminders and nudges"
+        ],
+        [
+          "rm",
+          "nd"
+        ]
+      ],
+      [
+        "plan",
+        "🗒️",
+        "#14b8a6",
+        "Daily plan",
+        [
+          "Din ka checklist, plan aur timetable",
+          "Daily checklist, plan and timetable"
+        ],
+        [
+          "cl",
+          "pl",
+          "ttb"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "anx",
+    "ic": "leaf",
+    "c": "#06b6d4",
+    "t": "Anxiety, Panic & Sleep",
+    "d": [
+      "Ghabrahat, panic, neend",
+      "Worry, panic, sleep"
+    ],
+    "scr": [
+      "Anxiety screening",
+      "mc"
+    ],
+    "tiles": [
+      [
+        "sos",
+        "🆘",
+        "#ef4444",
+        "90 second SOS",
+        [
+          "Panic ya tez ghabrahat? Ek tap, 90 second",
+          "Panic or intense anxiety? One tap, 90 seconds"
+        ],
+        [
+          "sos"
+        ],
+        "wide"
+      ],
+      [
+        "calm",
+        "🌿",
+        "#06b6d4",
+        "Calm room",
+        [
+          "Grounding, dhyaan, walk aur VR shaanti",
+          "Grounding, meditation, walk and VR calm"
+        ],
+        [
+          "gr",
+          "bu",
+          "wk",
+          "vr"
+        ]
+      ],
+      [
+        "sleep",
+        "🌙",
+        "#6366f1",
+        "Sleep wind-down",
+        [
+          "Sone se pehle 5 minute ka routine",
+          "A calm 5-minute routine before sleep"
+        ],
+        [
+          "wd"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mood",
+    "ic": "chat",
+    "c": "#ec4899",
+    "t": "Mood & Thoughts",
+    "d": [
+      "Udaasi, negative soch, emotions",
+      "Low mood, heavy thoughts, emotions"
+    ],
+    "scr": [
+      "Mood screening",
+      "mc"
+    ],
+    "tiles": [
+      [
+        "mood",
+        "📊",
+        "#14b8a6",
+        "Mood check-in",
+        [
+          "30 second me mood, focus, energy, neend",
+          "Mood, focus, energy and sleep in 30 seconds"
+        ],
+        [
+          "trk",
+          "mdc"
+        ]
+      ],
+      [
+        "cbt",
+        "💭",
+        "#ec4899",
+        "Thoughts & CBT",
+        [
+          "Soch parkho, CBT abhyas, therapist-style tools",
+          "Test thoughts, CBT exercises, therapist-style tools"
+        ],
+        [
+          "tr",
+          "cbt",
+          "cbl"
+        ]
+      ],
+      [
+        "emo",
+        "🌗",
+        "#8b5cf6",
+        "Intense emotions",
+        [
+          "Gussa, tez emotion ya urge: DBT skills",
+          "Anger, strong emotion or urges: DBT skills"
+        ],
+        [
+          "dbt",
+          "ug"
+        ]
+      ],
+      [
+        "refl",
+        "🪞",
+        "#db2777",
+        "Weekly reflect",
+        [
+          "Hafte ko dekhkar seekho",
+          "Learn from your week"
+        ],
+        [
+          "rfl"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "study",
+    "ic": "book",
+    "c": "#3b82f6",
+    "t": "Study & Exams",
+    "d": [
+      "Padhai, revision, time table",
+      "Studying, revising, planning"
+    ],
+    "tiles": [
+      [
+        "study",
+        "📚",
+        "#3b82f6",
+        "Study & Revise",
+        [
+          "Study session, revision aur focus timer",
+          "Study sessions, revision and focus timer"
+        ],
+        [
+          "std",
+          "rv",
+          "tm"
+        ]
+      ],
+      [
+        "splan",
+        "🗓️",
+        "#f97316",
+        "Study plan",
+        [
+          "Timetable aur plan banao",
+          "Build your timetable and plan"
+        ],
+        [
+          "ttb",
+          "pl"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "habit",
+    "ic": "flame",
+    "c": "#22c55e",
+    "t": "Habits & Routine",
+    "d": [
+      "Aadat, streak, life balance",
+      "Habits, streaks, life balance"
+    ],
+    "tiles": [
+      [
+        "streak",
+        "🔥",
+        "#ef4444",
+        "Streaks & challenges",
+        [
+          "Streak, 21 din ya 75 Hard challenge",
+          "Streaks, 21-day or 75 Hard challenge"
+        ],
+        [
+          "cs",
+          "ch"
+        ]
+      ],
+      [
+        "life",
+        "🌱",
+        "#84cc16",
+        "Life balance",
+        [
+          "Life balance ka snapshot",
+          "A snapshot of life balance"
+        ],
+        [
+          "lf"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "doc",
+    "ic": "heart",
+    "c": "#14b8a6",
+    "t": "Progress & Doctor",
+    "d": [
+      "Record dekho, doctor ko dikhao",
+      "Review, then share with your doctor"
+    ],
+    "tiles": [
+      [
+        "data",
+        "📈",
+        "#0ea5e9",
+        "Logs & my data",
+        [
+          "Pichle entries, trends aur backup",
+          "Past entries, trends and backup"
+        ],
+        [
+          "lg",
+          "bk"
+        ]
+      ],
+      [
+        "qr",
+        "🩺",
+        "#14b8a6",
+        "Doctor QR",
+        [
+          "Doctor ke liye QR summary",
+          "A QR summary for your doctor"
+        ],
+        [
+          "qr"
+        ]
+      ],
+      [
+        "sci",
+        "🔬",
+        "#64748b",
+        "Why it works",
+        [
+          "Ye tools kyun kaam karte hain",
+          "Why these tools work"
+        ],
+        [
+          "sci"
+        ]
+      ]
+    ]
+  }
+]

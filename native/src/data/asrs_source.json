@@ -1,0 +1,113 @@
+{
+  "id": "asrs",
+  "name": [
+    "ASRS v1.1",
+    "ASRS v1.1"
+  ],
+  "sub": [
+    "Adult ADHD self-report scale",
+    "Adult ADHD self-report scale (18 items)"
+  ],
+  "intro": [
+    "Apne pichhle 6 mahine ke baare me dhyan se jawab dein.",
+    "Consider how often these problems occurred over the last six months."
+  ],
+  "items": [
+    [
+      "Project ke aakhri details poore karna (mushkil hissa hone ke baad) kitni baar mushkil lagta hai?",
+      "How often do you have trouble wrapping up the final details of a project, once the challenging parts have been done?"
+    ],
+    [
+      "Jis kaam me organization chahiye, usme cheezein vyavasthit karna kitni baar mushkil lagta hai?",
+      "How often do you have difficulty getting things in order when you have to do a task that requires organization?"
+    ],
+    [
+      "Appointments ya zimmedariyan yaad rakhne me kitni baar dikkat hoti hai?",
+      "How often do you have problems remembering appointments or obligations?"
+    ],
+    [
+      "Jab kaam me bahut sochna padta ho, to aap use kitni baar taalte hain ya shuru karne me der karte hain?",
+      "When you have a task that requires a lot of thought, how often do you avoid or delay getting started?"
+    ],
+    [
+      "Der tak baithna padne par aap kitni baar haath ya pair hilate hain ya kasmasate hain?",
+      "How often do you fidget or squirm with your hands or feet when you have to sit down for a long time?"
+    ],
+    [
+      "Aap kitni baar bahut zyada active mehsoos karte hain aur kaam karne ko majboor, jaise motor se chal rahe hon?",
+      "How often do you feel overly active and compelled to do things, as if you were driven by a motor?"
+    ],
+    [
+      "Boring ya mushkil project par kaam karte waqt kitni baar laparwahi se galtiyan hoti hain?",
+      "How often do you make careless mistakes when you have to work on a boring or difficult project?"
+    ],
+    [
+      "Boring ya dohrane wale kaam me dhyan banaye rakhna kitni baar mushkil hota hai?",
+      "How often do you have difficulty keeping your attention when you are doing boring or repetitive work?"
+    ],
+    [
+      "Log seedhe aapse baat karein tab bhi unki baat par dhyan lagana kitni baar mushkil hota hai?",
+      "How often do you have difficulty concentrating on what people say to you, even when they are speaking to you directly?"
+    ],
+    [
+      "Ghar ya kaam par cheezein kitni baar kho jaati hain ya dhoondhna mushkil hota hai?",
+      "How often do you misplace or have difficulty finding things at home or at work?"
+    ],
+    [
+      "Aas-paas ki halchal ya shor se aap kitni baar distract hote hain?",
+      "How often are you distracted by activity or noise around you?"
+    ],
+    [
+      "Meetings ya jahan baithe rehna apekshit ho, wahan aap kitni baar seat chhodkar uth jaate hain?",
+      "How often do you leave your seat in meetings or other situations in which you are expected to remain seated?"
+    ],
+    [
+      "Aap kitni baar bechain ya kasmasate mehsoos karte hain?",
+      "How often do you feel restless or fidgety?"
+    ],
+    [
+      "Akele me samay hone par bhi aaram karna ya relax hona kitni baar mushkil lagta hai?",
+      "How often do you have difficulty unwinding and relaxing when you have time to yourself?"
+    ],
+    [
+      "Social jagahon par aap kitni baar zyada bolte hain?",
+      "How often do you find yourself talking too much when you are in social situations?"
+    ],
+    [
+      "Baat-cheet me aap kitni baar saamne wale ke vaakya unke khatam karne se pehle poore kar dete hain?",
+      "When you're in a conversation, how often do you find yourself finishing the sentences of the people you are talking to, before they can finish them themselves?"
+    ],
+    [
+      "Jahan baari ka intezaar karna ho, wahan kitni baar mushkil hoti hai?",
+      "How often do you have difficulty waiting your turn in situations when turn taking is required?"
+    ],
+    [
+      "Jab doosre vyast hon, to aap kitni baar unhe beech me tok dete hain?",
+      "How often do you interrupt others when they are busy?"
+    ]
+  ],
+  "opts": [
+    [
+      "Kabhi nahi",
+      "Never"
+    ],
+    [
+      "Shayad hi kabhi",
+      "Rarely"
+    ],
+    [
+      "Kabhi-kabhi",
+      "Sometimes"
+    ],
+    [
+      "Aksar",
+      "Often"
+    ],
+    [
+      "Bahut aksar",
+      "Very often"
+    ]
+  ],
+  "source": "010-blk32-2.5f62f9e4.js",
+  "max": 6
+}

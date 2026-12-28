@@ -1,0 +1,2 @@
+// Isolated exact functions from owner-provided 025-blk33-10; no DOM or network.
+module.exports=function(Y,answers){const s={a:answers};function m(Y){return Y.calc?Y.calc(s.a):{s:f(Y),b:M(Y,f(Y))}}function M(Y,sa){for(var pa=0;pa<Y.bands.length;pa++)if(sa>=Y.bands[pa][0]&&sa<=Y.bands[pa][1])return Y.bands[pa];return Y.bands[Y.bands.length-1]}function f(Y){for(var sa=0,pa=0;pa<Y.items.length;pa++)sa+=s.a[pa]||0;return sa}return m(Y);};

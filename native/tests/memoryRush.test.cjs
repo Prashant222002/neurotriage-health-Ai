@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),{config,apply}=require('../src/games/memoryRush.cjs');
+assert.deepEqual(config(1),{grid:2,n:4,span:1,reverse:false,ms:528});assert.equal(config(7).reverse,true);assert.equal(config(15).span,8);assert.equal(config(30).span,14);
+let s={level:1,rounds:2,time:9,score:0,combo:0,maxCombo:0,ok:0,bad:0,pos:0,seq:[2],gold:-1};let x=apply(s,2,1);assert(x.done&&x.correct);assert.equal(x.state.level,2);assert.equal(x.state.score,39);assert.equal(x.state.ok,1);let y=apply(s,1,1);assert(!y.correct);assert.equal(y.state.bad,1);assert.equal(y.state.combo,0);
+s={...s,level:7,rounds:0,seq:[1,2,3,4],gold:3,pos:0};x=apply(s,4,.2);assert(x.correct&&x.state.score>50);assert.equal(x.state.pos,1);assert(x.state.time<=12);console.log('PASS Memory Rush native state engine: exact levels, correct/wrong scoring, reverse, gold, bounded time.');

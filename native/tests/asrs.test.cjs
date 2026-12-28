@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'),ref=require('./asrs_reference.cjs'),{scoreAsrs}=require('../src/clinical/asrs.cjs');
+let total=0;for(let i=0;i<5**6;i++){let n=i;const a=Array.from({length:18},(_,j)=>{if(j>=6)return (i*17+j*3)%5;let v=n%5;n=Math.floor(n/5);return v});let x=ref(a),y=scoreAsrs(a);assert.equal(x.a,y.partA);assert.equal(x.b,y.partB);assert.equal(x.done,true);total++;}assert.throws(()=>scoreAsrs([]));console.log('ASRS',total,'all Part A combinations and Part B varied source parity; no clinical validation');

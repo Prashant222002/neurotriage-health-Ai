@@ -1,0 +1,6 @@
+const a=require('node:assert/strict'),{createGoogleController}=require('../src/auth/googleController.cjs');
+(async()=>{let n=0,exchanges=0,logout=0,cfg;const google={configure:p=>{cfg=p;n++},hasPlayServices:async()=>true,signIn:async()=>({type:'success',data:{idToken:'mock-secret-token'}}),signOut:async()=>{}};const auth={},ops={google:async(_,token)=>{a.equal(token,'mock-secret-token');exchanges++;return {user:{uid:'demo'}}},logout:async()=>logout++};
+const disabled=createGoogleController({google,ops,auth,enabled:false,webClientId:'123-demo.apps.googleusercontent.com'});await a.rejects(()=>disabled.signIn(),/not configured/);a.equal(n,0);
+const c=createGoogleController({google,ops,auth,enabled:true,webClientId:'123-demo.apps.googleusercontent.com'});a.equal((await c.signIn()).status,'authenticated');a.equal(exchanges,1);a.equal(cfg.offlineAccess,false);a.equal(cfg.scopes,undefined);
+google.signIn=async()=>({type:'cancelled'});a.equal((await c.signIn()).status,'cancelled');a.equal(exchanges,1);await c.logout();a.equal(logout,1);a.equal(n,1);
+console.log('Google login candidate: disabled without config, no extra scopes, ID token exchange, cancellation and logout passed')})().catch(e=>{console.error(e);process.exit(1)});
