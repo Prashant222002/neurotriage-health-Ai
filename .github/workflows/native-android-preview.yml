@@ -2,6 +2,7 @@ name: Native Android preview
 on:
   push:
     branches: [native-react-preview]
+    paths: ['native/**', '.github/workflows/native-android-preview.yml']
   workflow_dispatch:
 jobs:
   android-preview:

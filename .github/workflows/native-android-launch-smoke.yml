@@ -1,0 +1,58 @@
+name: Android real launch smoke
+on:
+  push:
+    branches: [native-react-preview]
+    paths: ['.github/workflows/native-android-launch-smoke.yml']
+  workflow_dispatch:
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools emulator system-images;android-35;google_apis;x86_64'
+      - uses: actions/download-artifact@v4
+        with:
+          name: neurotriage-internal-preview
+          run-id: 52208247699
+          github-token: ${{ github.token }}
+          path: apk
+      - name: Start emulator and verify real launch
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p qa
+          ls -l /dev/kvm || true
+          if [ -e /dev/kvm ]; then sudo chmod 666 /dev/kvm; fi
+          echo no | avdmanager create avd -n smoke -k 'system-images;android-35;google_apis;x86_64' --force
+          "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 2048 >qa/emulator.log 2>&1 &
+          timeout 360 adb wait-for-device
+          timeout 360 bash -c 'until [[ $(adb shell getprop sys.boot_completed | tr -d "\r") == 1 ]]; do sleep 3; done'
+          adb shell input keyevent 82
+          adb install -r apk/app-release.apk
+          adb logcat -c
+          adb shell am start -W -n com.prashant.neurotriage.preview/.MainActivity
+          sleep 18
+          adb shell pidof com.prashant.neurotriage.preview || true
+          adb logcat -d -v threadtime >qa/launch.log
+          adb shell dumpsys activity activities >qa/activity.txt
+          adb shell uiautomator dump /sdcard/smoke.xml || true
+          adb pull /sdcard/smoke.xml qa/smoke.xml || true
+          adb exec-out screencap -p >qa/screen.png
+          grep -iE 'FATAL EXCEPTION|JavascriptException|AndroidRuntime|ReactNativeJS' qa/launch.log | tail -70 || true
+          adb shell pidof com.prashant.neurotriage.preview
+          grep -E 'com.prashant.neurotriage.preview/.MainActivity' qa/activity.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neurotriage-launch-diagnostics
+          path: qa/
+          retention-days: 3
